@@ -162,6 +162,9 @@ notebooks.forEach(nb => {
   console.log(`  - ${nb.filename} (${nb.title})`);
 });
 
+const { generateRssFeed } = require('./generate-rss-feed');
+generateRssFeed();
+
 /**
  * Extract a description from the first markdown cell of the notebook
  */

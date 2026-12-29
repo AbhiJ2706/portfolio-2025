@@ -40,10 +40,10 @@
         "title": "Making Photos Look Good is Easy, Actually (Part 2)",
         "description": "Learning color grading like a pro using Python! "
     },
-    "pan_it.ipynb": {
-        "date": "2026-05-19",
-        "title": "Making Photos Look Good is Easy, Actually (Part 2)",
-        "description": "Learning color grading like a pro using Python! "
+    "dynamic_programming.ipynb": {
+        "date": "2026-07-03",
+        "title": "Understanding Dynamic Programming, For Real This Time",
+        "description": "Maybe this time I won't rely on my memoization skills..."
     }
   },
   "comment": "Override metadata for notebooks. Use null to use auto-generated values, or provide custom values:\n- date: ISO date string (e.g., '2024-01-08T22:16:29.036Z') or null to use file modification date\n- title: Custom title string or null to auto-extract from notebook\n- description: Custom description/blurb text or null to auto-extract from notebook"

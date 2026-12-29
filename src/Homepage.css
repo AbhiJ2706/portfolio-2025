@@ -1,4 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  --portfolio-secondary-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.homepage-title,
+.homepage-bio,
+.homepage-link {
+  font-family: var(--portfolio-secondary-font);
+}
 
 .homepage-wrapper {
   min-height: 100vh;
@@ -44,7 +54,6 @@
 }
 
 .homepage-title {
-  font-family: 'Source Serif 4', serif;
   font-size: 1rem;
   font-weight: 400;
   color: #E0E0E0;
@@ -53,7 +62,6 @@
 }
 
 .homepage-bio {
-  font-family: 'Source Serif 4', serif;
   font-size: 0.95rem;
   font-weight: 400;
   color: #E0E0E0;
@@ -68,7 +76,6 @@
 }
 
 .homepage-link {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 1rem;
   font-weight: 400;
   color: #E0E0E0;
@@ -111,3 +118,15 @@
   }
 }
 
+
+.MuiTooltip-tooltip.homepage-tooltip {
+  background-color: #0b0d12;
+  border: 1px solid #ffffff26;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px #0006;
+  color: #f7f8fc;
+  font-family: var(--portfolio-secondary-font);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 6px 10px;
+}

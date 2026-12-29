@@ -1,6 +1,12 @@
 {
   "notebooks": [
     {
+      "filename": "dynamic_programming.ipynb",
+      "title": "Understanding Dynamic Programming, For Real This Time",
+      "lastModified": "2026-07-03",
+      "description": "Maybe this time I won't rely on my memoization skills..."
+    },
+    {
       "filename": "editor_2.ipynb",
       "title": "Making Photos Look Good is Easy, Actually (Part 2)",
       "lastModified": "2026-04-19",
@@ -43,5 +49,5 @@
       "description": "Teaching a computer to play Snake using Q learning."
     }
   ],
-  "generatedAt": "2026-06-20T20:54:45.891Z"
+  "generatedAt": "2026-09-05T11:55:35.701Z"
 }

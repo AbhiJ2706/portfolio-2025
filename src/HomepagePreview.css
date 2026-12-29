@@ -1,0 +1,216 @@
+.homepage-preview {
+  --preview-accent: #aabfff;
+  --light-x: 68%;
+  --light-y: 63%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  text-align: left;
+  color: #f3f5ff;
+  background: #080b18;
+  font-family: var(--portfolio-secondary-font);
+}
+
+.preview-scene,
+.preview-photo,
+.preview-light,
+.preview-pixels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.preview-scene {
+  z-index: -1;
+  overflow: hidden;
+}
+
+.preview-photo,
+.preview-light,
+.preview-pixels {
+  object-fit: cover;
+  object-position: center;
+}
+
+.preview-photo {
+  filter: brightness(.64);
+}
+
+.preview-light {
+  z-index: 1;
+  mask-image: radial-gradient(ellipse 25rem 18rem at var(--light-x) var(--light-y), #000 15%, transparent 100%);
+}
+
+.preview-pixels {
+  image-rendering: pixelated;
+  filter: brightness(.8) saturate(1.15);
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+
+.preview-seam {
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  width: 1px;
+  background: linear-gradient(transparent, #b2c8ff88 25%, #b2c8ff88 75%, transparent);
+}
+
+.preview-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #060817ee, #060817bd 34%, #06081721 72%, transparent),
+    linear-gradient(0deg, #060817f2, transparent 26%, transparent 82%, #0608177a);
+}
+
+.preview-nav,
+.preview-footer,
+.preview-modes,
+.preview-slider {
+  display: flex;
+  align-items: center;
+}
+
+.preview-nav,
+.preview-footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .8rem 1.5rem;
+  font-size: .82rem;
+}
+
+.preview-footer {
+  grid-row: 3;
+}
+
+.preview-picker {
+  margin-inline-start: auto;
+}
+
+.preview-nav a,
+.preview-footer button {
+  color: inherit;
+  font: inherit;
+  padding: .62em .9em;
+  border-radius: 7px;
+}
+
+.preview-nav a {
+  text-decoration: none;
+}
+
+.preview-modes {
+  gap: .2rem;
+  padding: .24rem;
+  border: 1px solid #aabfff40;
+  border-radius: 10px;
+  background: #080b18cc;
+}
+
+.preview-nav [aria-current='page'],
+.preview-nav a:hover,
+.preview-footer button:hover {
+  background: #b3c1ff27;
+}
+
+.preview-nav a:focus-visible,
+.preview-footer button:focus-visible,
+.preview-slider input:focus-visible {
+  outline: 2px solid var(--preview-accent);
+  outline-offset: 3px;
+}
+
+.preview-content {
+  grid-row: 2;
+  align-self: center;
+  padding: clamp(3rem, 8vh, 7rem) 0;
+}
+
+.preview-content .homepage-container {
+  max-width: 33rem;
+}
+
+.homepage-preview--spotlight .homepage-container {
+  isolation: isolate;
+  text-shadow: 0 1px 5px #060817, 0 1px 10px #060817;
+}
+
+.homepage-preview--spotlight .homepage-container::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -.75rem;
+  background: #0608178c;
+  filter: blur(1.35rem);
+  pointer-events: none;
+}
+
+.homepage-preview--spotlight .preview-light {
+  filter: brightness(1.35);
+}
+
+.preview-content .homepage-name {
+  font-size: clamp(2.55rem, 6vw, 5.6rem);
+  color: #f7f7ff;
+}
+
+.preview-content .homepage-title {
+  color: #dce5ff;
+}
+
+.preview-content .homepage-bio {
+  color: #e6e9f4;
+}
+
+.preview-content .homepage-links {
+  flex-flow: row wrap;
+  gap: .6rem 1.5rem;
+}
+
+.preview-content .homepage-link {
+  color: var(--preview-accent);
+}
+
+.preview-footer button {
+  border: 1px solid #aabfff55;
+  background: #080b18cc;
+  cursor: pointer;
+}
+
+.preview-slider {
+  gap: .65rem;
+}
+
+.preview-slider input {
+  width: clamp(5rem, 15vw, 11rem);
+  accent-color: var(--preview-accent);
+  cursor: ew-resize;
+}
+
+.preview-error {
+  flex-basis: 100%;
+  margin: 0;
+  color: #ffc6c6;
+}
+
+@media (max-width: 650px) {
+  .preview-scene::after {
+    background: linear-gradient(0deg, #060817f5, #060817bd 40%, #06081722 84%, #06081788);
+  }
+
+  .preview-content {
+    align-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .preview-light {
+    mask-image: radial-gradient(ellipse 25rem 18rem at 68% 63%, #000 15%, transparent 100%);
+  }
+}
