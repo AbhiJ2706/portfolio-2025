@@ -39,11 +39,13 @@ export function HomepageContent() {
       </h1>
 
       <p className="homepage-title">
-        Product Engineer @ David AI. CS + AI @ UWaterloo.
+        Research &amp; Product @ David AI. CS + AI @ UWaterloo.
       </p>
 
       <p className="homepage-bio">
-        I build production-grade data platforms which empower users. Projects I've built from scratch have reached significant scale and visibility, including a performance analysis framework for Qualcomm and a campaign planning agent for Amazon.
+        I'm an engineer and aspiring researcher specializing in voice AI. Projects I've built have reached significant scale and visibility, such as{' '}
+        <a className="homepage-link" href="https://research.withdavid.ai/blog/dais#leaderboard">DAIS-2</a>,
+        {' '}a SOTA benchmark for Automatic Speech Recognition models cited by 5+ companies.
       </p>
 
       <div className="homepage-links">

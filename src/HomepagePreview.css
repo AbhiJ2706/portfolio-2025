@@ -1,7 +1,5 @@
 .homepage-preview {
   --preview-accent: #aabfff;
-  --light-x: 68%;
-  --light-y: 63%;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -18,6 +16,7 @@
 .preview-scene,
 .preview-photo,
 .preview-light,
+.preview-light-image,
 .preview-pixels {
   position: absolute;
   inset: 0;
@@ -32,7 +31,6 @@
 }
 
 .preview-photo,
-.preview-light,
 .preview-pixels {
   object-fit: cover;
   object-position: center;
@@ -44,7 +42,24 @@
 
 .preview-light {
   z-index: 1;
-  mask-image: radial-gradient(ellipse 25rem 18rem at var(--light-x) var(--light-y), #000 15%, transparent 100%);
+  mask-image: radial-gradient(ellipse min(25rem, 50%) min(18rem, 50%), #000 15%, transparent 100%);
+}
+
+.preview-light-image {
+  filter: brightness(1.35);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Move the soft reveal and counter-move the photo so the traced beams stay aligned. */
+  .preview-light {
+    transform: translate(var(--light-x, 18%), var(--light-y, 13%));
+    will-change: transform;
+  }
+
+  .preview-light-image {
+    transform: translate(calc(-1 * var(--light-x, 18%)), calc(-1 * var(--light-y, 13%)));
+    will-change: transform;
+  }
 }
 
 .preview-pixels {
@@ -151,10 +166,6 @@
   pointer-events: none;
 }
 
-.homepage-preview--spotlight .preview-light {
-  filter: brightness(1.35);
-}
-
 .preview-content .homepage-name {
   font-size: clamp(2.55rem, 6vw, 5.6rem);
   color: #f7f7ff;
@@ -164,17 +175,14 @@
   color: #dce5ff;
 }
 
-.preview-content .homepage-bio {
+.preview-content .homepage-bio,
+.preview-content .homepage-link {
   color: #e6e9f4;
 }
 
 .preview-content .homepage-links {
   flex-flow: row wrap;
   gap: .6rem 1.5rem;
-}
-
-.preview-content .homepage-link {
-  color: var(--preview-accent);
 }
 
 .preview-footer button {

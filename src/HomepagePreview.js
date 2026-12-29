@@ -1,11 +1,11 @@
-import React, { useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { HomepageContent, homepagePhoto } from './Homepage';
+import { HomepageContent } from './Homepage';
 import './HomepagePreview.css';
 
 const backgrounds = [
   {
-    src: homepagePhoto,
+    src: '/backgrounds/optimized/img_8616.jpg',
     size: [1000, 800],
     lights: [
       '164,94 211,94 334,188 598,334 674,383 714,427 741,535 645,582 488,423 294,220',
@@ -13,7 +13,7 @@ const backgrounds = [
     ],
   },
   {
-    src: '/backgrounds/IMG_2086.JPG',
+    src: '/backgrounds/optimized/img_2086.jpg',
     size: [750, 1000],
     lights: [
       '467,114 482,116 443,360 380,631 209,646 232,535 325,401',
@@ -21,7 +21,7 @@ const backgrounds = [
     ],
   },
   {
-    src: '/backgrounds/IMG_1845.JPG',
+    src: '/backgrounds/optimized/img_1845.jpg',
     size: [1000, 750],
     lights: [
       '343,568 189,578 141,538 143,489 171,466 359,516 473,511 495,429 703,435 795,463 815,522 629,547 658,582 419,606 443,569',
@@ -29,7 +29,7 @@ const backgrounds = [
     ],
   },
   {
-    src: '/backgrounds/IMG_8539.JPG',
+    src: '/backgrounds/optimized/img_8539.jpg',
     size: [750, 1000],
     lights: [
       '510,146 524,151 458,441 339,731 157,995 0,1000 65,854 257,599',
@@ -44,7 +44,7 @@ function PhotoLights({ photo }) {
   const blurId = useId();
 
   return (
-    <svg className="preview-light" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid slice">
+    <svg className="preview-light-image" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid slice">
       <defs>
         <filter id={blurId}>
           <feGaussianBlur stdDeviation="9" />
@@ -62,17 +62,30 @@ function PhotoLights({ photo }) {
 
 function HomepagePreview({ mode, showPreviewNav = true }) {
   const pixels = useRef(null);
+  const light = useRef(null);
+  const pendingFrame = useRef(null);
+  const cursor = useRef(null);
+  const nextImage = useRef(null);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [split, setSplit] = useState(47);
   const [photoError, setPhotoError] = useState('');
   const photo = backgrounds[photoIndex];
+
+  useEffect(() => () => {
+    if (pendingFrame.current !== null) cancelAnimationFrame(pendingFrame.current);
+  }, []);
 
   function changePhoto() {
     setPhotoIndex((index) => (index + 1) % backgrounds.length);
     setPhotoError('');
   }
 
-  function drawPixels({ currentTarget: image }) {
+  function handlePhotoLoad({ currentTarget: image }) {
+    const upcoming = new Image();
+    upcoming.fetchPriority = 'low';
+    upcoming.src = backgrounds[(photoIndex + 1) % backgrounds.length].src;
+    nextImage.current = upcoming;
+
     const canvas = pixels.current;
     if (!canvas) return;
 
@@ -84,15 +97,30 @@ function HomepagePreview({ mode, showPreviewNav = true }) {
 
   function moveSpotlight(event) {
     if (event.pointerType === 'touch') return;
+
     const frame = event.currentTarget;
-    const bounds = frame.getBoundingClientRect();
-    frame.style.setProperty('--light-x', `${event.clientX - bounds.left}px`);
-    frame.style.setProperty('--light-y', `${event.clientY - bounds.top}px`);
+    cursor.current = { x: event.clientX, y: event.clientY };
+    if (pendingFrame.current !== null) return;
+
+    pendingFrame.current = requestAnimationFrame(() => {
+      pendingFrame.current = null;
+      const layer = light.current;
+      if (!layer) return;
+
+      const { left, top, width, height } = frame.getBoundingClientRect();
+      layer.style.setProperty('--light-x', `${cursor.current.x - left - width / 2}px`);
+      layer.style.setProperty('--light-y', `${cursor.current.y - top - height / 2}px`);
+    });
   }
 
-  function resetSpotlight(event) {
-    event.currentTarget.style.removeProperty('--light-x');
-    event.currentTarget.style.removeProperty('--light-y');
+  function resetSpotlight() {
+    if (pendingFrame.current !== null) {
+      cancelAnimationFrame(pendingFrame.current);
+      pendingFrame.current = null;
+    }
+
+    light.current?.style.removeProperty('--light-x');
+    light.current?.style.removeProperty('--light-y');
   }
 
   const isPixel = mode === 'pixel';
@@ -109,7 +137,9 @@ function HomepagePreview({ mode, showPreviewNav = true }) {
           className="preview-photo"
           src={photo.src}
           alt=""
-          onLoad={drawPixels}
+          fetchPriority="high"
+          decoding="async"
+          onLoad={handlePhotoLoad}
           onError={() => {
             setPhotoIndex(0);
             setPhotoError('That background could not be opened.');
@@ -121,7 +151,9 @@ function HomepagePreview({ mode, showPreviewNav = true }) {
             <div className="preview-seam" />
           </>
         ) : (
-          <PhotoLights photo={photo} />
+          <div className="preview-light" ref={light}>
+            <PhotoLights photo={photo} />
+          </div>
         )}
       </div>
 
